@@ -24,9 +24,10 @@ computer's (the browser's on the web); a language this build has no catalog for 
 English. A change shows at once. For one run, without saving: `anicraft --lang de`
 (`--lang auto`, `--lang pseudo`).
 
-Which languages a build offers depends on the catalogs it was built with (below). Today
-craft-i18n has no AniCraft catalog yet, so builds offer English, and the **pseudo-locale**
-(`--lang pseudo`; listed in Preferences in debug builds) for testing.
+Which languages a build offers depends on the catalogs it was built with (below). The
+`craft-i18n` submodule carries a complete Russian catalog (`--lang ru`); craft-i18n has partial
+catalogs for other languages. Every build also has the **pseudo-locale** (`--lang pseudo`;
+listed in Preferences in debug builds) for testing.
 
 ## The pseudo-locale
 
@@ -101,11 +102,13 @@ A language is offered once craft-i18n has its `anicraft.tsv` and it is in `i18n:
 ## Building with translations
 
 ```sh
-git clone https://github.com/storytold/craft-i18n ../craft-i18n
-CRAFT_I18N_DIR="$PWD/../craft-i18n" cargo build --release      # an absolute path
+git submodule update --init craft-i18n     # the catalogs, checked out beside build.rs
+cargo build --release
 ```
 
-Without `CRAFT_I18N_DIR` the build is English (and pseudo). `CRAFT_I18N_REQUIRED=1` turns a
+A build embeds the catalogs of the `craft-i18n` submodule when it is checked out. Another
+checkout can be used instead: `CRAFT_I18N_DIR="$PWD/../craft-i18n" cargo build --release` (an
+absolute path). With neither, the build is English (and pseudo). `CRAFT_I18N_REQUIRED=1` turns a
 missing or empty checkout into a build error, for releases. A row the app can't use (bad
 placeholders, wrong number of plural forms, an unknown `@` context) is skipped with a message
 on the console, and that string shows in English.

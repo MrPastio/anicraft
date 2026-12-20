@@ -1,0 +1,4 @@
+[submodule "craft-i18n"]
+	path = craft-i18n
+	url = https://github.com/MrPastio/craft-i18n.git
+	branch = main

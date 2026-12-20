@@ -30,5 +30,4 @@ __pycache__/
 # workspace, and `nightly_init` refuses a dirty tree, so they must never be committed.
 /.nightly-tools
 /.nightly-input
-/craft-i18n
 /craft-fonts

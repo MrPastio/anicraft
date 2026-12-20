@@ -154,7 +154,7 @@ The sample animation, exported as an animated GIF by AniCraft's own renderer fro
 ## Quick start
 
 ```sh
-git clone https://github.com/storytold/anicraft
+git clone --recurse-submodules https://github.com/MrPastio/anicraft
 cd anicraft
 
 cargo run --release                                     # desktop app with the sample animation
@@ -169,6 +169,9 @@ cargo run --release -p anicraft-cli -- exec --sample draw.rect '{"x":10,"y":10,"
 cargo run --release -p anicraft-cli -- serve --sample   # JSON-lines on stdin/stdout
 cargo test                                              # all crates
 ```
+
+The interface languages come from the `craft-i18n` submodule (a fork of [storytold/craft-i18n](https://github.com/storytold/craft-i18n)
+with a complete Russian catalog): `--lang ru`, or Preferences › Appearance › Language. See [`docs/localisation.md`](docs/localisation.md).
 
 The interface typefaces (Inter and JetBrains Mono) come from [storytold/craft-fonts](https://github.com/storytold/craft-fonts),
 an optional build input: `CRAFT_FONTS_DIR="$PWD/../craft-fonts" cargo run --release` (an absolute path). Without it, AniCraft

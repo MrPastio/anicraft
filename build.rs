@@ -10,7 +10,8 @@
 //! everything still works.
 //!
 //! `CRAFT_I18N_DIR=<craft-i18n checkout>` embeds the interface catalogs (ADR 0040); without it
-//! the interface is English. Neither repository is ever a Cargo dependency.
+//! the checked-out `craft-i18n` submodule is used, and without that the interface is English.
+//! Neither repository is ever a Cargo dependency.
 
 use std::path::{Path, PathBuf};
 
@@ -214,7 +215,7 @@ const APP_CATALOG: &str = "anicraft.tsv";
 fn craft_i18n() -> String {
     println!("cargo:rerun-if-env-changed=CRAFT_I18N_DIR");
     let required = required("CRAFT_I18N_REQUIRED");
-    let entries = match std::env::var_os("CRAFT_I18N_DIR").filter(|d| !d.is_empty()) {
+    let entries = match std::env::var_os("CRAFT_I18N_DIR").filter(|d| !d.is_empty()).or_else(bundled_i18n_dir) {
         // Not canonicalized: on Windows that gives `\\?\C:\…`.
         Some(dir) => i18n_locales(&PathBuf::from(dir).join("locales")).unwrap_or_else(|e| {
             if required {
@@ -237,6 +238,15 @@ fn craft_i18n() -> String {
     }
     code.push_str("];\n");
     code
+}
+
+/// The `craft-i18n` submodule beside this file, when it is checked out: a build without
+/// `CRAFT_I18N_DIR` then embeds its catalogs. An empty (uninitialised) submodule is skipped, so
+/// such a build stays English only, as before.
+fn bundled_i18n_dir() -> Option<std::ffi::OsString> {
+    let dir = PathBuf::from(std::env::var_os("CARGO_MANIFEST_DIR")?).join("craft-i18n");
+    println!("cargo:rerun-if-changed={}", dir.join("locales").display());
+    dir.join("locales").is_dir().then(|| dir.into_os_string())
 }
 
 /// `(locale, common.tsv, anicraft.tsv)` for every locale under `dir` with AniCraft's catalog,
